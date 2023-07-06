@@ -5,10 +5,10 @@
 ```objective-c
 
 #import "DemoSplashViewController.h"
-#import <MFAdsAdspot/MFAdSplash.h>
+#import <BJAdsAdspot/BJAdSplash.h>
 
-@interface DemoSplashViewController () <MFAdSplashDelegate>
-@property(strong,nonatomic) MFAdSplash *adSplash;
+@interface DemoSplashViewController () <BJAdSplashDelegate>
+@property(strong,nonatomic) BJAdSplash *adSplash;
 @end
 
 @implementation DemoSplashViewController
@@ -56,7 +56,7 @@
     [self loadAdWithState:AdState_Normal];
 }
 
-#pragma mark - MFAdSplashDelegate
+#pragma mark - BJAdSplashDelegate
 
 /// 内部渠道开始加载时调用
 - (void)ad_supplierWillLoad:(NSString *)supplierId {
@@ -126,9 +126,9 @@
     [self deallocAd];
 }
 
-- (MFAdSplash *)adSplash{
+- (BJAdSplash *)adSplash{
     if(!_adSplash){
-        _adSplash = [[MFAdSplash alloc]initWithViewController:self];
+        _adSplash = [[BJAdSplash alloc]initWithViewController:self];
         _adSplash.delegate = self;
         _adSplash.timeout = 5;
     }
