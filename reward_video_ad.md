@@ -5,9 +5,9 @@
 ```objective-c
 
 #import "DemoRewardVideoViewController.h"
-#import <MFAdsAdspot/MFAdRewardVideo.h>
-@interface DemoRewardVideoViewController () <MFAdRewardVideoDelegate>
-@property (nonatomic, strong) MFAdRewardVideo *adRewardVideo;
+#import <BJAdsAdspot/BJAdRewardVideo.h>
+@interface DemoRewardVideoViewController () <BJAdRewardVideoDelegate>
+@property (nonatomic, strong) BJAdRewardVideo *adRewardVideo;
 @property (nonatomic) bool isAdLoaded; // 激励视频广告播放器 采用的是边下边播的方式, 理论上拉取数据成功 即可展示, 但如果网速慢导致缓冲速度慢, 则激励视频广告会出现卡顿
                                        // 广点通推荐在 ad_rewardVideoOnAdVideoCached 视频缓冲完成后 在掉用showad
 @end
@@ -48,7 +48,7 @@
     [self loadAdWithState:AdState_Normal];
 }
 
-#pragma mark - MFAdRewardVideoDelegate
+#pragma mark - BJAdRewardVideoDelegate
 /// 广告数据加载成功
 - (void)ad_loadSuccessWithAdsType:(adsType)adsType {
     NSLog(@"广告数据拉取成功, 正在缓存... %s", __func__);
@@ -121,9 +121,9 @@
     [self showProcessWithText:[NSString stringWithFormat:@"%s\r\n 选中了 rule '%@' ", __func__, sortTag]];
 }
 
-- (MFAdRewardVideo *)adRewardVideo{
+- (BJAdRewardVideo *)adRewardVideo{
     if(!_adRewardVideo){
-        _adRewardVideo = [[MFAdRewardVideo alloc] initWithViewController:self];
+        _adRewardVideo = [[BJAdRewardVideo alloc] initWithViewController:self];
         _adRewardVideo.delegate = self;
     }
     return _adRewardVideo;
