@@ -1,1 +1,1 @@
-BjmobAdsSDKWikiTest2
+BjmobAdsSDKWikiTest
