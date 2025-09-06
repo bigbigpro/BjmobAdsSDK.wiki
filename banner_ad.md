@@ -1,6 +1,8 @@
-横幅广告
+## 横幅广告
 
 横幅广告需要设置广告容器，当前的ViewController作为参数。开发者可以设置广告轮播时间控制广告轮播时间，默认轮播时间为30秒。
+
+```objective-c
 
 #import "DemoBannerViewController.h"
 #import <BJAdsAdspot/BJAdBanner.h>
@@ -101,3 +103,6 @@
 }
 
 @end
+
+
+```
